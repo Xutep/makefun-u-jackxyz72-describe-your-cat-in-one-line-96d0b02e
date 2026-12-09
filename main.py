@@ -23,6 +23,9 @@ def main() -> None:
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE, encoding="utf-8")
+    # Read it back: the file on disk must be byte-for-byte the line.
+    written = out.read_text(encoding="utf-8")
+    assert written == LINE, "written entry does not match the line"
     print(f"wrote {len(LINE)} characters to {out}")
 
 
